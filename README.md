@@ -75,7 +75,7 @@ Matcha je jen latte, takže tu sekci nemá.
 - **Datum a místo jarmarku** jsou doplněné: středa 16. 12., 1. patro (čas se neuvádí).
   Najdeš je v horní liště všech pěti stránek, na tabuli v `index.html` (panel Kde nás
   najdeš) a v hlavičce účtenky v `js/fx.js` (hledej `Středa 16. 12.`).
-- **Cena proteinu:** `index.html`, pod Pokladnou: `[DOPLŇTE CENU]`.
+- **Protein navíc** se neprodává (zrušeno 11. 12. 2026), na webu o něm nic není.
 - **Fotky** na webu nebudou (rozhodnuto 11. 12. 2026). Sekce O produktu má nadpis vlevo
   a text s cenou vpravo, karty týmu mají na širší obrazovce popis vedle jména.
 - **Instagram** `@kava.pancake.paradise` je zatím prázdný, text „Teprve rozjíždíme…“
