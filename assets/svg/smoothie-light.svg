@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 390" role="img" aria-label="Kreslená sklenice s malinovým smoothie, jahodou a borůvkami">
+<ellipse cx="210" cy="372" rx="150" ry="14" fill="none" stroke="#000" stroke-width="4"/>
+<path d="M236 104 L298 10" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/>
+<path d="M236 104 L298 10" fill="none" stroke="#a53860" stroke-width="16" stroke-dasharray="14 14"/>
+<path d="M118 92 H302 L284 346 Q282 366 262 366 H158 Q138 366 136 346 Z" fill="#a53860" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="210" cy="92" rx="92" ry="16" fill="#c45a82" stroke="#000" stroke-width="5"/>
+<path d="M140 134 L152 330" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<g fill="#e7eb90"><circle cx="160" cy="94" r="2.6"/><circle cx="178" cy="100" r="2.6"/><circle cx="246" cy="98" r="2.6"/><circle cx="262" cy="90" r="2.6"/><circle cx="148" cy="88" r="2.6"/><circle cx="228" cy="104" r="2.6"/></g>
+<circle cx="196" cy="86" r="12" fill="#000" stroke="#000" stroke-width="4"/>
+<circle cx="224" cy="90" r="12" fill="#000" stroke="#000" stroke-width="4"/>
+<circle cx="210" cy="76" r="10" fill="#000" stroke="#000" stroke-width="4"/>
+<g transform="translate(108 34) rotate(-14)">
+<path d="M0 40 C-24 28 -30 4 -14 -6 C-6 -12 4 -8 8 -4 C12 -8 22 -12 30 -6 C46 4 40 28 16 40 Z" fill="#a53860" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+<path d="M8 -4 L-2 -18 L8 -14 L12 -26 L16 -14 L26 -18 L18 -4Z" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+</g>
+</svg>

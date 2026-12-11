@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 390" role="img" aria-label="Kreslená sklenice ledové matchy s mlékem">
+<ellipse cx="210" cy="368" rx="128" ry="14" fill="#000"/>
+<path d="M130 74 H290 L276 340 Q274 362 254 362 H166 Q146 362 144 340 Z" fill="#f5f7c8" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+<path d="M138.5 236 Q165 212 196 234 T256 228 T281.5 236 L276 340 Q274 362 254 362 H166 Q146 362 144 340 Z" fill="#a8b046"/>
+<rect x="160" y="84" width="44" height="40" rx="9" transform="rotate(-10 182 104)" fill="#fbfce8" stroke="#000" stroke-width="4"/>
+<rect x="214" y="90" width="44" height="40" rx="9" transform="rotate(12 236 110)" fill="#fbfce8" stroke="#000" stroke-width="4"/>
+<path d="M130 74 H290 L276 340 Q274 362 254 362 H166 Q146 362 144 340 Z" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+<path d="M208 -6 Q216 30 210 76" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/>
+<path d="M208 -6 Q216 30 210 76" fill="none" stroke="#f5f7c8" stroke-width="12" stroke-linecap="round"/>
+<rect x="320" y="302" width="30" height="66" rx="10" fill="#a53860" stroke="#000" stroke-width="4"/>
+<path d="M308 304 Q304 238 335 228 Q366 238 362 304 Z" fill="#000"/>
+<path d="M322 298 Q320 252 335 240 M335 298 V242 M348 298 Q350 252 335 240" fill="none" stroke="#e7eb90" stroke-width="3" stroke-linecap="round"/>
+</svg>

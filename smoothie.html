@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var c = sessionStorage.getItem('ppCurtain');
+    if (c) {
+      var d = JSON.parse(c), h = document.documentElement;
+      h.classList.add('pp-arriving');
+      h.style.setProperty('--cur-bg', d.bg);
+      h.style.setProperty('--cur-fg', d.fg);
+      h.setAttribute('data-label', d.label);
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* efekty: obsah se odkryje až s animací; kdyby se efekty nenačetly, za 4 s se ukáže sám */
+(function () {
+  var h = document.documentElement;
+  try {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      h.classList.add('fx');
+      setTimeout(function () { if (!h.classList.contains('fx-ready')) h.classList.remove('fx'); }, 4000);
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* přechod mezi stránkami: během View Transition připraví vrstvu s pixelovou vlnou (kreslí ji js/main.js) */
+(function () {
+  var h = document.documentElement;
+  window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition || !document.body) return;
+    var v = document.createElement('div');
+    v.id = 'pp-veil';
+    v.setAttribute('aria-hidden', 'true');
+    v.innerHTML = '<canvas></canvas><span class="pp-tag"></span>';
+    document.body.appendChild(v);
+    h.classList.add('pp-vt');
+    window.ppVT = e.viewTransition;
+    var done = function () { v.remove(); h.classList.remove('pp-vt'); window.ppVT = null; };
+    e.viewTransition.finished.then(done, done);
+    e.viewTransition.ready.catch(function () {});   // přeskočený přechod (např. adresa zadaná ručně) není chyba
+  });
+})();
+</script>
+<title>Smoothie – Pancake Paradise</title>
+<meta name="description" content="Ovocné smoothie od Pancake Paradise za 20 Kč: jahoda, banán, borůvky, nebo mix všeho. Chceš víc síly? Přidej si protein.">
+<meta name="theme-color" content="#1d1b17">
+<link rel="icon" href="assets/svg/strawberry-sticker.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;700&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js" integrity="sha384-InMmvD3VoYcY7hGjSC80aLb2bNNE4CzpX+Eq6FVDlmB0IKgDvmfPw4UY8L/M++iG" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js" integrity="sha384-hgVFh5YKDMdpcWEjpRqk2kPXOKBH7I9NBCKe3uR6dHKgy/BWPe8kyL01kiYuRn1u" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/fx.js" defer></script>
+</head>
+<body>
+<main>
+
+  <!-- 1) Úvod produktu -->
+  <section class="hero bg-ink pad" id="top" data-dots="#e7eb90" data-dots-alpha=".13" aria-labelledby="top-h">
+    <a class="strip" href="index.html#kde">
+      <span class="led" aria-hidden="true"></span>
+      <span>Příští jarmark</span>
+      <span class="strip-v">Středa 16. 12. · 1. patro</span>
+      <span class="strip-go" aria-hidden="true">Kde nás najdeš →</span>
+    </a>
+    <nav class="nav" aria-label="Hlavní menu">
+      <ul class="nav-links">
+        <li><a href="index.html#produkty">Produkty</a></li>
+        <li><a href="index.html#o-nas">O nás</a></li>
+        <li><a href="index.html#kde">Kde nás najdeš</a></li>
+      </ul>
+      <a class="logo disp" href="index.html">Pancake Paradise</a>
+      <a class="btn btn-solid nav-cta" href="tym.html">Tým</a>
+    </nav>
+
+    <div class="p-head">
+      <p class="mono intro">02 / 03</p>
+      <h1 class="disp p-title intro" id="top-h" data-fit data-split>Smoothie</h1>
+    </div>
+    <div class="p-row intro">
+      <div class="p-desc">
+        <p>Jahoda, banán, borůvky, nebo mix všeho. Chceš víc síly? Přidej si protein.</p>
+        <a class="btn btn-solid" href="index.html#produkty">Podívej se na menu</a>
+      </div>
+      <img class="p-art print" src="assets/svg/smoothie-black.svg" width="420" height="390" alt="Kreslená sklenice malinového smoothie s jahodou a borůvkami">
+      <p class="disp p-price"><span class="sr-only">Cena: </span><span data-count="20" data-suffix=" Kč">20 Kč</span></p>
+    </div>
+  </section>
+
+  <!-- 2) Slova -->
+  <section class="sheet words-sec bg-paper pad" style="--z:2" aria-label="Smoothie v kostce">
+    <p class="mono tag tag--dot">Smoothie</p>
+    <p class="words">
+      <span class="wrow"><span class="disp word">Jahoda</span></span>
+      <span class="wrow wrow--end"><span class="disp word hl">Banán</span></span>
+      <span class="wrow wrow--indent"><span class="disp word">Borůvky</span></span>
+    </p>
+    <div class="after-words">
+      <p>Zdravé a dobré. V příjemném prostředí.</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="index.html#produkty">Podívej se na menu</a>
+        <a class="btn btn-outline" href="index.html#kde">Kde nás najdeš</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Varianty -->
+  <section class="sheet variants bg-paper2 pad overlap" id="varianty" style="--z:3" aria-labelledby="var-h">
+    <p class="mono tag tag--dot">Příchutě</p>
+    <h2 class="disp two-line var-title" id="var-h" data-fit>Vyber si<br>příchuť.</h2>
+    <p class="var-copy">Smoothie děláme z jahody, banánu, borůvek, nebo z mixu všeho. Chceš víc síly? Přidej si protein.</p>
+    <ul class="vcards">
+      <li class="float crop" style="--d:0s">
+        <div class="vcard vcard--berry">
+          <p class="mono">01</p>
+          <h3 class="disp vcard-name">Jahoda</h3>
+          <img class="vcard-art print" src="assets/svg/strawberry-black.svg" width="100" height="124" alt="Kreslená jahoda">
+        </div>
+      </li>
+      <li class="float crop" style="--d:-1.3s">
+        <div class="vcard vcard--gray">
+          <p class="mono">02</p>
+          <h3 class="disp vcard-name">Banán</h3>
+          <img class="vcard-art print" src="assets/svg/banana.svg" width="170" height="150" alt="Kreslený banán">
+        </div>
+      </li>
+      <li class="float crop" style="--d:-2.6s">
+        <div class="vcard vcard--white">
+          <p class="mono">03</p>
+          <h3 class="disp vcard-name">Borůvky</h3>
+          <img class="vcard-art print" src="assets/svg/blueberries-light.svg" width="170" height="140" alt="Kreslené borůvky">
+        </div>
+      </li>
+      <li class="float crop" style="--d:-3.9s">
+        <div class="vcard vcard--lime">
+          <p class="mono">04</p>
+          <h3 class="disp vcard-name">Mix</h3>
+          <img class="vcard-art print" src="assets/svg/smoothie-light.svg" width="420" height="390" alt="Kreslená sklenice malinového smoothie s jahodou a borůvkami">
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4) O produktu -->
+  <section class="sheet about bg-paper pad overlap" id="o-produktu" style="--z:4" aria-labelledby="about-h">
+    <!-- fotky nebudou: nadpis vlevo, text s cenou vpravo, nálepka zůstává -->
+    <p class="mono tag tag--dot">O produktu</p>
+    <div class="about-grid">
+      <h2 class="disp two-line about-title" id="about-h" data-fit>Ovocné<br>smoothie.</h2>
+      <div class="about-side">
+        <img class="sticker" src="assets/svg/strawberry-sticker.svg" width="100" height="124" alt="">
+        <p class="about-copy">Vybírej z jahody, banánu, borůvek, nebo z mixu všeho. A když chceš víc síly, přidej si protein.</p>
+        <div class="price-row">
+          <span class="disp price-big"><span class="sr-only">Cena: </span><span data-count="20" data-suffix=" Kč">20 Kč</span></span>
+          <span class="mono">Za kelímek</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Další produkt (panel; obal v barvě předchozí sekce kvůli rohům) -->
+  <div class="pwrap overlap" style="--z:5;--prev:var(--paper)">
+  <section class="panel bg-lime pad" aria-labelledby="next-h">
+    <div class="panel-top">
+      <p class="mono tag tag--dot">Další produkt</p>
+      <p class="disp panel-num" aria-hidden="true">03</p>
+    </div>
+    <div class="next-body">
+      <h2 class="disp next-title" id="next-h" data-fit>Matcha</h2>
+      <p class="lead">Autentická matcha, která k nám putuje přímo z Japonska.</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="matcha.html">Otevřít stránku</a>
+      </div>
+    </div>
+    <img class="next-art print" src="assets/svg/matcha-lime.svg" width="420" height="390" alt="Kreslená sklenice ledové matchy s mlékem">
+  </section>
+  </div>
+
+</main>
+
+<footer class="footer pad">
+  <span class="logo disp">Pancake Paradise</span>
+  <p class="mono fg-lime">Fiktivní firma, školní projekt.</p>
+</footer>
+</body>
+</html>

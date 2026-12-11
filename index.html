@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var c = sessionStorage.getItem('ppCurtain');
+    if (c) {
+      var d = JSON.parse(c), h = document.documentElement;
+      h.classList.add('pp-arriving');
+      h.style.setProperty('--cur-bg', d.bg);
+      h.style.setProperty('--cur-fg', d.fg);
+      h.setAttribute('data-label', d.label);
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* efekty: obsah se odkryje až s animací; kdyby se efekty nenačetly, za 4 s se ukáže sám */
+(function () {
+  var h = document.documentElement;
+  try {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      h.classList.add('fx');
+      setTimeout(function () { if (!h.classList.contains('fx-ready')) h.classList.remove('fx'); }, 4000);
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* přechod mezi stránkami: během View Transition připraví vrstvu s pixelovou vlnou (kreslí ji js/main.js) */
+(function () {
+  var h = document.documentElement;
+  window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition || !document.body) return;
+    var v = document.createElement('div');
+    v.id = 'pp-veil';
+    v.setAttribute('aria-hidden', 'true');
+    v.innerHTML = '<canvas></canvas><span class="pp-tag"></span>';
+    document.body.appendChild(v);
+    h.classList.add('pp-vt');
+    window.ppVT = e.viewTransition;
+    var done = function () { v.remove(); h.classList.remove('pp-vt'); window.ppVT = null; };
+    e.viewTransition.finished.then(done, done);
+    e.viewTransition.ready.catch(function () {});   // přeskočený přechod (např. adresa zadaná ručně) není chyba
+  });
+})();
+</script>
+<title>Pancake Paradise – zdravé lívance, smoothie a matcha</title>
+<meta name="description" content="Pancake Paradise je stánek na jarmarku: zdravé lívance, ovocná smoothie a matcha přímo z Japonska. Školní projekt fiktivní firmy.">
+<meta name="theme-color" content="#efe7d6">
+<link rel="icon" href="assets/svg/strawberry-sticker.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;700&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js" integrity="sha384-InMmvD3VoYcY7hGjSC80aLb2bNNE4CzpX+Eq6FVDlmB0IKgDvmfPw4UY8L/M++iG" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js" integrity="sha384-hgVFh5YKDMdpcWEjpRqk2kPXOKBH7I9NBCKe3uR6dHKgy/BWPe8kyL01kiYuRn1u" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/fx.js" defer></script>
+</head>
+<body>
+<main>
+
+  <!-- 1) Úvod: výběr produktu (papír s rastrovými vlnami) -->
+  <section class="hero bg-paper grid-paper pad" id="top" data-dots="#a53860" data-dots-alpha=".24" aria-labelledby="top-h">
+    <a class="strip" href="#kde">
+      <span class="led" aria-hidden="true"></span>
+      <span>Příští jarmark</span>
+      <span class="strip-v">Středa 16. 12. · 1. patro</span>
+      <span class="strip-go" aria-hidden="true">Kde nás najdeš →</span>
+    </a>
+    <nav class="nav" aria-label="Hlavní menu">
+      <ul class="nav-links">
+        <li><a href="index.html#produkty">Produkty</a></li>
+        <li><a href="index.html#o-nas">O nás</a></li>
+        <li><a href="index.html#kde">Kde nás najdeš</a></li>
+      </ul>
+      <a class="logo disp" href="index.html#top">Pancake Paradise</a>
+      <a class="btn btn-solid nav-cta" href="tym.html">Tým</a>
+    </nav>
+
+    <h1 class="disp home-title intro" id="top-h" data-fit data-split>Dej si svůj<br class="br-sm"> malý ráj.</h1>
+    <p class="mono home-sub intro">Vyber si, na co máš chuť</p>
+
+    <div class="tiles intro" id="produkty">
+      <a class="tile tile--berry" href="livance.html" aria-label="01 Lívance, od 29 Kč">
+        <span class="tile-head mono"><span>01</span><span>od 29 Kč</span></span>
+        <span class="tile-name disp">Lívance</span>
+        <img class="tile-art print" src="assets/svg/livance-berry.svg" width="420" height="390" alt="Kreslená hromádka lívanců s máslem a malinovým sirupem na talíři">
+      </a>
+      <a class="tile tile--ink" href="smoothie.html" aria-label="02 Smoothie, 20 Kč">
+        <span class="tile-head mono"><span>02</span><span>20 Kč</span></span>
+        <span class="tile-name disp">Smoothie</span>
+        <img class="tile-art print" src="assets/svg/smoothie-black.svg" width="420" height="390" alt="Kreslená sklenice malinového smoothie s jahodou a borůvkami">
+      </a>
+      <a class="tile tile--lime" href="matcha.html" aria-label="03 Matcha, 35 Kč">
+        <span class="tile-head mono"><span>03</span><span>35 Kč</span></span>
+        <span class="tile-name disp">Matcha</span>
+        <img class="tile-art print" src="assets/svg/matcha-lime.svg" width="420" height="390" alt="Kreslená sklenice ledové matchy s mlékem">
+      </a>
+    </div>
+  </section>
+
+  <!-- 2) O nás -->
+  <section class="sheet words-sec bg-paper2 pad" id="o-nas" style="--z:2" aria-labelledby="o-nas-h">
+    <h2 class="mono tag tag--dot" id="o-nas-h">O nás</h2>
+    <p class="words">
+      <span class="wrow">
+        <span class="disp word">Zdravé</span>
+        <img class="word-art print" style="--r:-6deg" src="assets/svg/smoothie-light.svg" width="420" height="390" alt="Kreslená sklenice malinového smoothie">
+      </span>
+      <span class="wrow wrow--end">
+        <img class="word-art print" style="--r:6deg" src="assets/svg/livance-light.svg" width="420" height="390" alt="Kreslená hromádka lívanců se sirupem">
+        <span class="disp word hl">Svěží</span>
+      </span>
+      <span class="wrow wrow--indent-sm wrow--long">
+        <span class="disp word">Jako v ráji</span>
+        <img class="word-art print" style="--r:-5deg" src="assets/svg/matcha-lime.svg" width="420" height="390" alt="Kreslená sklenice ledové matchy">
+      </span>
+    </p>
+    <div class="after-words">
+      <p>Zdravé a dobré. V příjemném prostředí. A pořád zkoušíme nové nápady, ať je každá návštěva trochu zážitek.</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="#produkty">Vyber si produkt</a>
+        <a class="btn btn-outline" href="#kde">Kde nás najdeš</a>
+      </div>
+      <dl class="stats" aria-label="Stánek v číslech">
+        <div class="stat"><dt class="mono">// Produkty</dt><dd class="disp" data-count="3" data-pad="2">03</dd></div>
+        <div class="stat"><dt class="mono">// Varianty</dt><dd class="disp" data-count="9" data-pad="2">09</dd></div>
+        <div class="stat"><dt class="mono">// Lidí v týmu</dt><dd class="disp" data-count="5" data-pad="2">05</dd></div>
+        <div class="stat"><dt class="mono">// Stánek</dt><dd class="disp" data-count="1" data-pad="2">01</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3) Pokladna: spočítej si objednávku (účtenka + kruhový graf) -->
+  <section class="sheet till-sec bg-paper grid-paper pad overlap" id="pokladna" style="--z:3" aria-labelledby="till-h">
+    <p class="mono tag tag--dot">Pokladna</p>
+    <h2 class="disp two-line till-title" id="till-h" data-fit>Kolik<br>zaplatíš?</h2>
+    <p class="till-copy">Naklikej si, na co máš chuť, a účtenka ti hned spočítá, kolik si připravit.</p>
+
+    <div class="till">
+      <ul class="till-items" aria-label="Menu a ceny">
+        <li class="till-row" data-key="kynute" data-group="livance" data-name="Kynuté lívance" data-price="29" data-color="var(--berry)">
+          <img class="till-thumb print" src="assets/svg/livance-light.svg" width="420" height="390" alt="">
+          <div class="till-info">
+            <h3 class="disp till-name">Kynuté lívance</h3>
+            <p class="mono till-unit">29 Kč / porce</p>
+          </div>
+          <div class="stepper" hidden>
+            <button class="step" type="button" data-step="-1" aria-label="Ubrat kynuté lívance">−</button>
+            <output class="mono step-n" aria-label="Počet kynutých lívanců">0</output>
+            <button class="step" type="button" data-step="1" aria-label="Přidat kynuté lívance">+</button>
+          </div>
+        </li>
+        <li class="till-row" data-key="tvaroh" data-group="livance" data-name="Lívance s tvarohem" data-price="39" data-color="var(--berry)">
+          <img class="till-thumb print" src="assets/svg/livance-tvarohove.svg" width="420" height="390" alt="">
+          <div class="till-info">
+            <h3 class="disp till-name">Lívance s tvarohem</h3>
+            <p class="mono till-unit">39 Kč / porce</p>
+          </div>
+          <div class="stepper" hidden>
+            <button class="step" type="button" data-step="-1" aria-label="Ubrat lívance s tvarohem">−</button>
+            <output class="mono step-n" aria-label="Počet lívanců s tvarohem">0</output>
+            <button class="step" type="button" data-step="1" aria-label="Přidat lívance s tvarohem">+</button>
+          </div>
+        </li>
+        <li class="till-row" data-key="ovesne" data-group="livance" data-name="Ovesné lívance" data-price="35" data-color="var(--berry)">
+          <img class="till-thumb print" src="assets/svg/livance-healthy.svg" width="420" height="390" alt="">
+          <div class="till-info">
+            <h3 class="disp till-name">Ovesné lívance</h3>
+            <p class="mono till-unit">35 Kč / porce</p>
+          </div>
+          <div class="stepper" hidden>
+            <button class="step" type="button" data-step="-1" aria-label="Ubrat ovesné lívance">−</button>
+            <output class="mono step-n" aria-label="Počet ovesných lívanců">0</output>
+            <button class="step" type="button" data-step="1" aria-label="Přidat ovesné lívance">+</button>
+          </div>
+        </li>
+        <li class="till-row" data-key="smoothie" data-group="smoothie" data-name="Smoothie" data-price="20" data-color="var(--ink)">
+          <img class="till-thumb print" src="assets/svg/smoothie-light.svg" width="420" height="390" alt="">
+          <div class="till-info">
+            <h3 class="disp till-name">Smoothie</h3>
+            <p class="mono till-unit">20 Kč / kelímek</p>
+          </div>
+          <div class="stepper" hidden>
+            <button class="step" type="button" data-step="-1" aria-label="Ubrat smoothie">−</button>
+            <output class="mono step-n" aria-label="Počet smoothie">0</output>
+            <button class="step" type="button" data-step="1" aria-label="Přidat smoothie">+</button>
+          </div>
+        </li>
+        <li class="till-row" data-key="matcha" data-group="matcha" data-name="Matcha" data-price="35" data-color="var(--matcha)">
+          <img class="till-thumb print" src="assets/svg/matcha-lime.svg" width="420" height="390" alt="">
+          <div class="till-info">
+            <h3 class="disp till-name">Matcha</h3>
+            <p class="mono till-unit">35 Kč / kelímek</p>
+          </div>
+          <div class="stepper" hidden>
+            <button class="step" type="button" data-step="-1" aria-label="Ubrat matchu">−</button>
+            <output class="mono step-n" aria-label="Počet match">0</output>
+            <button class="step" type="button" data-step="1" aria-label="Přidat matchu">+</button>
+          </div>
+        </li>
+      </ul>
+
+      <div class="till-side" hidden>
+        <figure class="ring-wrap">
+          <div class="ring-box">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="48"/>
+              <circle class="ring-seg" data-key="livance" cx="60" cy="60" r="48" stroke="var(--berry)"/>
+              <circle class="ring-seg" data-key="smoothie" cx="60" cy="60" r="48" stroke="var(--ink)"/>
+              <circle class="ring-seg" data-key="matcha" cx="60" cy="60" r="48" stroke="var(--matcha)"/>
+              <circle class="ring-edge" cx="60" cy="60" r="55"/>
+              <circle class="ring-edge" cx="60" cy="60" r="41"/>
+            </svg>
+            <figcaption class="ring-center">
+              <span class="disp ring-total" aria-live="polite">0 Kč</span>
+              <span class="mono">Celkem</span>
+            </figcaption>
+          </div>
+          <ul class="ring-legend mono" aria-label="Rozpis podle produktu">
+            <li data-key="livance"><i style="background:var(--berry)"></i>Lívance<b>0 Kč</b></li>
+            <li data-key="smoothie"><i style="background:var(--ink)"></i>Smoothie<b>0 Kč</b></li>
+            <li data-key="matcha"><i style="background:var(--matcha)"></i>Matcha<b>0 Kč</b></li>
+          </ul>
+        </figure>
+
+        <div class="printer">
+          <div class="printer-body"><span class="mono">PP-01 · Pokladna</span><span class="led" aria-hidden="true"></span></div>
+          <div class="printer-slot" aria-hidden="true"></div>
+          <div class="receipt-clip">
+            <div class="receipt" aria-label="Účtenka"></div>
+          </div>
+          <button class="btn btn-outline tear-btn" type="button" disabled>Utrhnout účtenku</button>
+        </div>
+      </div>
+    </div>
+    <p class="mono till-note">Protein navíc: [DOPLŇTE CENU]</p>
+  </section>
+
+  <!-- 4) Kde nás najdeš (panel; obal má barvu předchozí sekce kvůli rohům) -->
+  <div class="pwrap overlap" style="--z:4;--prev:var(--paper)">
+  <section class="panel bg-ink pad" id="kde" aria-labelledby="kde-h">
+    <div class="panel-top">
+      <p class="mono tag tag--dot accent">Kde nás najdeš</p>
+      <p class="disp panel-num" aria-hidden="true">01</p>
+    </div>
+    <div class="panel-body kde-grid">
+      <div class="kde-text">
+        <h2 class="disp two-line kde-title" id="kde-h" data-fit>Najdeš nás<br>na jarmarku.</h2>
+        <p class="lead">Stojíme tam se stánkem. Přijď se podívat, ochutnat a vybrat si svoje.</p>
+      </div>
+      <div class="kde-side">
+        <div class="board">
+          <p class="mono board-title"><span class="led" aria-hidden="true"></span>Příští jarmark</p>
+          <dl class="board-rows">
+            <div class="board-row"><dt class="mono">Místo</dt><dd class="flap">1. patro</dd></div>
+            <div class="board-row"><dt class="mono">Datum</dt><dd class="flap">Středa 16. 12.</dd></div>
+          </dl>
+        </div>
+        <a class="card card--lime" href="https://www.instagram.com/kava.pancake.paradise/">
+          <span class="mono">Instagram</span>
+          <span class="card-v card-strong">@kava.pancake.paradise</span>
+          <span class="card-note">Teprve rozjíždíme, brzy tam bude co sledovat.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- 5) Tým (panel; obal v barvě předchozího panelu) -->
+  <div class="pwrap" style="--z:5;--prev:var(--ink)">
+  <section class="panel bg-berry pad" id="tym" aria-labelledby="tym-h">
+    <div class="panel-top">
+      <p class="mono tag tag--dot">Tým</p>
+      <p class="disp panel-num" aria-hidden="true">02</p>
+    </div>
+    <div class="panel-body team-split">
+      <div class="team-intro">
+        <h2 class="disp two-line tym-title" id="tym-h" data-fit>Kdo za tím<br>stojí?</h2>
+        <p class="lead">Pět spolužáků a jeden stánek.</p>
+        <div class="btns">
+          <a class="btn btn-solid" href="tym.html">Poznej tým</a>
+        </div>
+      </div>
+      <ul class="people" aria-label="Členové týmu">
+        <li><span class="name">Uroš Vlajić</span><span class="mono" data-scramble>CEO</span></li>
+        <li><span class="name">Tadeáš Brůha</span><span class="mono" data-scramble>IT</span></li>
+        <li><span class="name">Eda Glos</span><span class="mono" data-scramble>Produkce</span></li>
+        <li><span class="name">Jan Vaňata</span><span class="mono" data-scramble>Marketing</span></li>
+        <li><span class="name">Adam Šebesta</span><span class="mono" data-scramble>Finance</span></li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+</main>
+
+<footer class="footer pad">
+  <span class="logo disp">Pancake Paradise</span>
+  <p class="mono fg-lime">Fiktivní firma, školní projekt.</p>
+</footer>
+</body>
+</html>

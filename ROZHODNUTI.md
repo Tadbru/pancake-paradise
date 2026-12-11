@@ -1,0 +1,87 @@
+# Rozhodnutí: web Pancake Paradise
+
+- [2026-10-19] **Projekt:** školní fiktivní firma Pancake Paradise (stánek na jarmarku: zdravé lívance, smoothie, matcha, protein), web dělá Tadeáš (IT)
+- [2026-10-19] **Cílovka a styl:** spolužáci (Gen Z, kavárny), moderní, hřejivý, přírodní, tykání a lehký humor
+- [2026-10-19] **Barvy:** #a53860 (malinová), #e7eb90 (žlutozelená), #000000 (černá), plus bílá
+- [2026-10-19] **Texty:** jen bílé a černé, žlutozelený text jen na černém pozadí (zvoleno: bílá a černá, občas žlutozelený na černé)
+- [2026-10-19] **Vzor:** web Bowery (z videa): obří těžké úzké nadpisy, plné barevné plochy, sekce se nasouvají přes sebe (zvoleno: zapnout nasouvání)
+- [2026-10-19] **Písmo:** Anton (nadpisy), Space Mono (štítky a tlačítka), Figtree (text) (zvoleno: těžké úzké jako ve videu, dřív zvažováno: Fraunces)
+- [2026-10-19] **Struktura:** úvodní stránka + vlastní stránka pro každý produkt (Lívance, Smoothie, Matcha) + stránka Tým (zvoleno: "pro každý produkt vlastní stránka")
+- [2026-10-19] **Úvod:** nejdřív výběr produktu (tři dlaždice roztažené dolů, kresba nad středem), ne lívance uprostřed
+- [2026-10-19] **Sekce "Co si dáš?":** zrušena, protože výběr je v úvodu
+- [2026-10-19] **Slova "Zdravé / A dobré / V ráji":** produkty v mezerách (smoothie za Zdravé, lívance před A dobré, matcha za V ráji), vše hned pod štítkem nahoře
+- [2026-10-19] **Rámečky s popisky kolem produktu:** zrušeny (nelíbily se)
+- [2026-10-19] **Padání, točení a lítající karty:** zrušeno, nesedělo (zkoušeno několik verzí)
+- [2026-10-19] **Běžící pás s hesly:** nechtěný
+- [2026-10-19] **Stránky produktů:** název nahoře, hned pod ním popis, kresba a cena v jedné řadě (ne dole); sekce se slovy bez obrázku přes slova; obrázek dalšího produktu v panelu "Další produkt" vpravo nahoře
+- [2026-10-19] **Panely na konci:** nadpisy hned nahoře (dole se zbytečně rychle přerolují)
+- [2026-10-19] **Nadpisy:** dvouřádkové mají `line-height:1.06` a `white-space:nowrap`, velikost podle šířky i výšky (na velké obrazovce se zalamovaly a přízvuky narážely do písmen)
+- [2026-10-19] **Fotky:** nemáme, zůstávají zástupná místa (čárkovaný rámeček "Tady bude fotka"); hrubé fotky ze slidů jsou jen volitelně v `assets/img-optional/`
+- [2026-10-19] **Kde nás najdeš:** jarmark + Instagram @kava.pancake.paradise (zatím neaktivní), datum a místo jarmarku jsou zástupný text [DOPLŇTE DATUM A MÍSTO JARMARKU]
+- [2026-10-19] **Ceny:** Lívance 69 Kč, Smoothie 49 Kč, Matcha 49 Kč (podle slidů ještě nejsou přesné, proto poznámka "Ceny ještě ladíme")
+- [2026-10-19] **Tým:** Uroš Vlajić (CEO), Tadeáš Brůha (IT), Eda Glos (Produkce), Jan Vaňata (Marketing, na slidech "Hanz", na webu jen Jan), Adam Šebesta (Finance)
+- [2026-10-19] **Technologie:** čisté HTML, CSS a JavaScript, bez frameworku a buildu; kresby produktů jsou hotové SVG v `assets/svg/`
+- [2026-10-19] **Stavba webu:** pět stránek (`index`, `livance`, `smoothie`, `matcha`, `tym`), společné `css/style.css` a `js/main.js`, kresby jako `<img>` z `assets/svg/`
+- [2026-10-19] **Šířka obsahu:** max. 1440 px ve středovém sloupci (na 1920 a 2560 px se tak název v panelu „Další produkt“ vejde vedle kresby)
+- [2026-10-19] **Tlačítka podle plochy:** na malinové bílá s malinovým textem, na žlutozelené černá s bílým, na černé žlutozelená s černým, na bílé černá s bílým
+- [2026-10-19] **Řádkování nadpisů:** dvouřádkové nadpisy a obří slova mají `line-height:1.16` místo 1.06 (změřeno: čárky a háčky v Antonu sahají 1,11 em nad účaří, s 1.06 se pořád dotýkaly písmen nad sebou)
+- [2026-10-19] **Místo nad diakritikou:** „Dej si svůj malý ráj.“ a „Náš tým.“ mají víc místa nahoře (kroužek nad Ů a čárka nad Á nesmí sahat do loga a štítku)
+- [2026-10-19] **Pojistka nadpisů:** když se obří nadpis nevejde (úzké okno, náhradní písmo), JS ho zmenší; CSS velikosti jsou nastavené tak, aby to normálně nebylo potřeba
+- [2026-10-19] **Kotvy:** odkazy na přilepené sekce (`#produkty`, `#kde`, `#tym`) roluje JS na skutečnou polohu sekce, prohlížeč by ji u přilepené sekce spočítal špatně
+- [2026-10-19] **Mobil:** pod 900 px menu ve dvou řádcích, dlaždice pod sebou; pod 600 px nadpis úvodu na dva řádky (určený `<br>`) a menší obří slova; u produktů cena hned pod názvem
+- [2026-10-19] **Kresby v dlaždicích a panelech:** kresba v dlaždici nikdy nezasahuje do názvu (na nižší obrazovce je níž), kresba v panelu „Další produkt“ je vždy pod číslem panelu
+- [2026-10-19] **Nadpisy „O produktu“:** na dva určené řádky (např. „Zdravé / lívance.“)
+- [2026-10-19] **Patička:** nasouvá se přes poslední panel jako další vrstva
+- [2026-10-20] **Dlaždice v úvodu:** kontejner `#produkty` má `margin-bottom:-80px` (spodek dlaždic není vidět ani při naklonění, ověřeno: hrana zůstává 74 px pod okrajem), kresba `top:calc(44% - 40px)`, názvy vycentrované
+- [2026-10-20] **Kresba v dlaždici vs. název:** kde by kresba na `calc(44% - 40px)` zasáhla do názvu (nižší obrazovky, např. 1366×768), posune se níž, aby se nic nepřekrývalo
+- [2026-10-20] **O nás:** slova „Zdravé / Svěží / Jako v ráji“, třetí řádek odsazený 4 % s písmem `clamp(64px,11vw,170px)`; pod 600 px menší, aby se kresba matchy vešla do řádku
+- [2026-10-20] **Lívance, slova:** „Zdravé / Hodně vlákniny / Protein“, „Hodně vlákniny“ má `clamp(56px,9vw,140px)`, pod 600 px menší
+- [2026-10-20] **Dlaždice Příchutě na úvodu:** na webu nebyla, nic se neodstraňovalo
+- [2026-10-20] **Varianty:** nová sekce `#varianty` na stránkách produktů (Lívance 3, Smoothie 4, Matcha 2 karty), karty plavou (6 s) a při najetí myší se naklánějí; nadpis má řádkování 1.16 jako ostatní dvouřádkové
+- [2026-10-20] **Nové kresby:** zkopírované ze `zmeny-dnes/assets/svg/` do `assets/svg/`
+- [2026-10-20] **Rohy v barvě předchozí sekce:** `#varianty` a „O produktu“ mají `margin-top:-40px`; přilepené panely jsou v obalu `.pwrap` v barvě předchozí sekce; pod 900 px první sekce po úvodu úvod překrývá (zaoblení na mobilu 32 px)
+- [2026-10-20] **Přechody mezi stránkami:** závěs v barvě cíle s obřím názvem podle zadání; navíc je název vycentrovaný a na úzkém displeji se zalomí (Pancake Paradise je širší než mobil)
+- [2026-10-20] **Testování:** přes lokální server (návod v README); na tomto počítači není Python, testováno přes malý Node server
+- [2026-12-01] **Nový styl „Katalog 70. let“** (vybrán ze tří směrů): krémový papír `#efe7d6`, inkoust `#1d1b17`, malinová jako hlavní barva, žlutozelená jen jako zvýrazňovač; čistá bílá a černá nahrazeny krémovou a inkoustovou (klidnější); záloha předchozí verze ve `../zaloha-pred-retro-2026-12-01/`
+- [2026-12-01] **Barvy ploch:** výraznou barvu má jen úvod produktu (Lívance malinová, Smoothie inkoust, Matcha žlutozelená) a panel dalšího produktu; slova, varianty a O produktu jsou na papíře, aby barev nebylo moc
+- [2026-12-01] **Text:** inkoustový nebo krémový; malinová smí jako text jen na papíře (kontrast 5,1:1), žlutozelená jen na inkoustu
+- [2026-12-01] **Místo a cílovka:** na všech stránkách je nahoře lišta „Příští jarmark [DOPLŇTE DATUM A MÍSTO JARMARKU] · Pro všechny od 6. třídy po 4. ročník“ (místo je to hlavní, zatím ho nevíme); v Kde nás najdeš je odjezdová tabule Místo / Datum / Čas se zástupným textem
+- [2026-12-01] **Pokladna:** nová sekce na úvodu, spočítá objednávku ze skutečných cen, ukáže kruhový graf a vytiskne účtenku, kterou jde utrhnout; cena proteinu je `[DOPLŇTE CENU]`
+- [2026-12-01] **Telemetrie v O nás:** 3 produkty, 9 variant, 5 lidí, 1 stánek (jen skutečná čísla)
+- [2026-12-01] **Knihovny z CDN:** anime.js 4.5.0, Motion 12.43.0, Lenis 1.3.27 (pevné verze, kontrolní součet SRI); bez internetu web funguje bez animací
+- [2026-12-01] **Efekty:** rastrové vlny ve WebGL v úvodu (tón v tónu, reagují na myš), kresby se tisknou rastrem, písmena nadpisů vyjíždějí, počítadla, odjezdová tabule, paralaxa slov, plynulé rolování, kurzor jako zaměřovač, odlesk, magnetická tlačítka, nálepka k odlepení, zrnitost papíru; žádný běžící pás ani točící se jídlo (dřívější rozhodnutí platí)
+- [2026-12-01] **Štítky sekcí:** tečka v barvě akcentu a za ní tenká linka přes celou šířku, jako v katalogu
+- [2026-12-01] **Úvod produktu:** nadpis `min(22vw,32vh)` a kresba `min(520px,46vw,50vh - 60px)`, aby se vše vešlo i s novou lištou (dřív 36vh a 50vh)
+- [2026-12-01] **Paralaxa slov:** jen ±1,5 % šířky a 12 px nahoru/dolů, aby slova nikdy nenajela na kresbu
+- [2026-12-01] **Omezený pohyb:** při „omezit pohyb“ se nic nehýbe, obsah je vidět hned, rastr je statický
+- [2026-12-01] **Přechody mezi stránkami:** místo obyčejného závěsu rastrová vlna (WebGL) z místa kliknutí v barvě cílové stránky, čelo vlny v barvě písma (je vidět i mezi stejně barevnými stránkami, např. Lívance → Tým); stará stránka couvne jako list katalogu, název cíle naskočí po písmenech, až vlna dorazí do středu; na nové stránce se tečky rozplynou od stejného místa a stránka se usadí
+- [2026-12-01] **Řádek nad názvem v přechodu:** „Katalog · Úvod“, „Produkt 01 / 03“…, „Pět spolužáků, jeden stánek“ (bez cen, aby se ceny nemusely měnit na dalším místě); stojí nad čárkami a háčky
+- [2026-12-01] **Přednačtení:** při najetí na odkaz se cílová stránka načítá dopředu; bez WebGL zůstává jednoduchý závěs
+- [2026-12-01] **Kde nás najdeš:** odstraněn řádek „Pro všechny od 6. třídy po 4. ročník“ pod textem (cílovka zůstává v horní liště)
+- [2026-12-01] **Přechody přes View Transitions:** šikmá vlna pixelů z levého horního rohu, před ní stará stránka, za ní nová (prohlížeč drží snímek staré stránky); uprostřed zpomalí a pak se rozjede (`cubic-bezier(.2,.66,.8,.34)`, 1,5 s); dřívější rozplynutí v místě kliknutí zrušeno (na nové stránce tam tlačítko už není)
+- [2026-12-01] **Hrana vlny:** pás čtverečků v uspořádaném ditheru (Bayer), před hranou pixely v barvě nové stránky, za ní drobky v barvě staré; po hraně jede štítek „→ cíl · strana katalogu“; obsah nové stránky začne nastupovat v půlce vlny
+- [2026-12-01] **Náhradní přechod** (Firefox, soubor otevřený dvojklikem): vlna pixelů v barvě cíle šikmo z levého horního rohu zakryje stránku a na nové stránce pokračuje stejným směrem
+- [2026-12-01] **Štítek na hraně vlny:** vypnutý (zkouška, jak to vypadá bez něj); zapne se v `js/main.js` přes `SHOW_TAG = true`
+- [2026-12-02] **Záloha před genie scroll:** `../zaloha-pred-genie-2026-12-02/` (verze s přilepenými panely a vlnou pixelů)
+- [2026-12-02] **Genie scroll místo překrývajících se panelů (kvůli UX):** nic se nepřilepuje ani nepřekrývá, sekce rolují normálně za sebou jako zaoblená okna na tmavém stole (mezera 10 px, na mobilu 6 px); okno, které odjíždí nahoru, se vtáhne do bodu uprostřed horní hrany, nové se zespodu rozvine z úzkého hrdla (jako minimalizace okna v macOS); deformuje se jen pruh u okraje (32 % výšky, na mobilu 26 %), uprostřed se čte bez deformace
+- [2026-12-02] **Zrušeno pravidlo „rohy v barvě předchozí sekce“:** sekce už se nepřekrývají, v rozích a mezerách je vidět tmavý stůl
+- [2026-12-02] **Úvod:** výška `100vh - 20 px` (okno s okrajem); odkaz „Produkty“ teď ukáže celý úvod i s nadpisem, panely se po skoku zastaví 10 px pod horní hranou
+- [2026-12-02] **Záloha genie verze:** `../zaloha-genie-2026-12-02/` (okna, která se vtahují jako v macOS)
+- [2026-12-02] **Scroll podle synchronized.studio místo genie:** převzat jen jejich způsob rolování, ne obsah ani kreslení (čára za kurzorem, kresby v pozadí): sekce jsou karty v užším sloupci uprostřed tmavé plochy (jako jejich „Selected cases“, max. 1240 px, mezera 20 px, na mobilu 12 px), úvod zůstává přes celou šířku
+- [2026-12-02] **Plocha za kartami:** `#0d0c0a` (tmavší než inkoust, aby i inkoustové karty měly vidět hranu, ty mají navíc jemnou linku); na ploše náš rastr z teček, který jede čtvrtinovou rychlostí obsahu, takže karty jakoby plují nad ní (u nich je to pozadí ve WebGL)
+- [2026-12-02] **Pružný doraz:** když na začátku nebo na konci stránky točíš kolečkem dál, obsah se přetáhne až o 100 px a vrátí se (jejich smooth-scrollbar: overscroll 100 px, tlumení 0,12); jen pro myš a touchpad, na mobilu má pružení vlastní systém
+- [2026-12-02] **Setrvačné rolování:** zůstává Lenis s `lerp 0.1`, odpovídá jejich `damping 0.1`
+- [2026-12-02] **Nástup obsahu:** bloky vyjedou o 80 px zdola (na mobilu 48 px) za 1,2 s jako u nich a přehrají se pokaždé, když blok znovu vjede na obrazovku (i při rolování zpět); připraví se znovu, až je úplně mimo obrazovku, takže skok není vidět
+- [2026-12-02] **Velikosti písma v kartách:** počítají se z šířky karty (`cqw`), ne z šířky okna, protože karty jsou užší než okno
+- [2026-12-02] **Nepřevzato:** jejich postupné tmavnutí karet směrem dolů (u nás by zkalilo barvy panelů a snížilo kontrast textu)
+- [2026-12-02] **Kotvy z jiné stránky** (např. „Podívej se na menu“ → `index.html#produkty`): prohlížeč na kotvu skočí sám až při prvním vykreslení, někdy po našem dorovnání; 2 s po načtení se proto každý takový skok (ne od uživatele) dorovná, `#produkty` tak ukáže celý úvod a ostatní sekce zastaví 20 px pod horní hranou
+- [2026-12-11] **Tahle záloha (bez tunelu) dostala stejné změny jako web:** obsah je stejný jako v `../pancake-paradise-claude-code/`, liší se jen tím, že tu není tunel při rolování
+- [2026-12-11] **Jarmark:** středa 16. 12., 1. patro; čas se podle zadání neuvádí, proto řádek Čas z tabule zmizel. Lišta nahoře i účtenka: „Středa 16. 12. · 1. patro“
+- [2026-12-11] **Ceny hotové:** kynuté lívance 29 Kč, lívance s tvarohem 39 Kč, ovesné lívance 35 Kč, smoothie 20 Kč, matcha 35 Kč; poznámka „Ceny ještě ladíme“ zmizela ze všech míst (dlaždice, stránky produktů, Pokladna, účtenka). Cena proteinu zatím chybí, zůstává [DOPLŇTE CENU]
+- [2026-12-11] **Varianty lívanců:** místo tvarohové / klasika / healthy jsou teď druhy z ceníku: kynuté, s tvarohem, ovesné. Kresby: kynuté = klasické lívance s máslem a sirupem, s tvarohem = bílá poleva, ovesné = dřívější healthy se zelenou polevou. Na kartě je číslo a cena
+- [2026-12-11] **Cena lívanců na dlaždici a stránce:** „od 29 Kč“ (nejlevnější druh), u ceny v O produktu „Za porci, podle varianty“; u smoothie a matchy „Za kelímek“
+- [2026-12-11] **Pokladna:** pět řádků (tři druhy lívanců zvlášť), účtenka vypisuje každý druh; graf a legenda dál jen ve třech barvách podle produktu (lívance sečtené dohromady), aby graf zůstal čitelný
+- [2026-12-11] **Bez fotek:** fotky se používat nebudou, všech 8 rámečků „Tady bude fotka“ zmizelo (3× O produktu, 5× tým), i se styly .ph
+- [2026-12-11] **O produktu bez fotky:** štítek přes celou šířku, pod ním vlevo velký nadpis a vpravo dole popis s cenou; nálepka s jahodou (jde odlepit) je nad popisem u pravého okraje, na mobilu vedle popisu. Když se blok zalomí pod nadpis (karta pod 900 px), roztáhne se na celou šířku, aby nálepka nevisela uprostřed
+- [2026-12-11] **Tým bez fotek:** na kartě širší než 960 px je role a jméno vlevo, popis vpravo zarovnaný ke spodku jména; na užší kartě zůstává popis pod jménem
+- [2026-12-11] **Lišta bez cílovky:** nápis „Pro všechny od 6. třídy po 4. ročník“ zmizel z horní lišty na všech stránkách i z popisků stránek (meta description) úvodu a týmu; šipka „Kde nás najdeš →“ je teď vpravo i na tabletu
