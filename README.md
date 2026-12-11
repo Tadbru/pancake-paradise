@@ -64,10 +64,11 @@ ovesné lívance 35 Kč, smoothie 20 Kč, matcha 35 Kč. Jsou na víc místech, 
   (vždy `data-count="20"` a text `20 Kč`; číslo v `data-count` je to, na které se cena dopočítá)
 - popisky stránek v `<meta name="description">` u produktů obsahují cenu
 
-**Čísla v telemetrii** (O nás: 3 produkty, 9 variant, 5 lidí, 1 stánek) jsou v
+**Čísla v telemetrii** (O nás: 3 produkty, 7 variant, 5 lidí, 1 stánek) jsou v
 `index.html` v atributech `data-count`.
 
-**Varianty** (karty, které plavou) jsou v sekci `id="varianty"` na stránkách produktů.
+**Varianty** (karty, které plavou) jsou v sekci `id="varianty"` na stránkách Lívance (3) a Smoothie (3).
+Matcha je jen latte, takže tu sekci nemá.
 
 ## Zástupná místa (doplnit)
 

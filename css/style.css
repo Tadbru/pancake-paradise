@@ -235,6 +235,8 @@ main{display:contents}
 .wrow--long{--f:clamp(64px,11cqw,170px)}   /* Jako v ráji */
 .wrow--xlong{--f:clamp(56px,9cqw,140px)}   /* Hodně vlákniny */
 .word{font-size:var(--f);line-height:var(--lh-2);white-space:nowrap}
+/* pod zvýrazněným slovem víc místa: kroužek a čárka v dalším řádku (Ů, Á) jinak sahají do žluté linky */
+.word.hl{margin-bottom:calc(var(--f) * .06)}
 .word-art{flex:0 0 auto;width:calc(var(--f) * 1.05);transform:rotate(var(--r,0deg))}
 
 .after-words{
@@ -425,8 +427,6 @@ main{display:contents}
   :root{--r:32px}
   .pwrap{position:relative;min-height:0}
   .panel{position:relative;min-height:0;padding-bottom:72px}
-  /* úvod tu není přilepený, takže první sekce po něm ho musí překrýt sama */
-  .hero + .sheet{margin-top:calc(-1 * var(--r))}
 
   .btns{flex-direction:column;align-items:stretch;width:100%;max-width:360px}
   .after-words .btns{align-items:stretch;margin-left:auto;margin-right:auto}
@@ -447,6 +447,7 @@ main{display:contents}
   .wrow--indent{padding-left:0}
   /* slova jsou pod sebou na středu, kroužek nad Ů (Borůvky) potřebuje víc místa */
   .wrow + .wrow{margin-top:calc(var(--f) * .12)}
+  .word.hl{margin-bottom:calc(var(--f) * .12)}
 
   /* produkty: cena pod názvem, potom popis a kresba */
   .p-row{flex:none;flex-direction:column;align-items:center;text-align:center;gap:20px;margin-top:28px}
@@ -472,8 +473,10 @@ main{display:contents}
 @media (max-width:600px){
   :root{--gutter:20px}
   .br-sm{display:inline}
+  /* nejužší telefony (320 px): logo se zmenší, aby se vedle něj vešlo tlačítko Tým */
+  .nav .logo{font-size:clamp(20px,7.4cqw,28px)}
   /* na mobilu se obří nadpisy zmenší podle šířky, aby se vešly */
-  .home-title{font-size:clamp(52px,19cqw,110px);line-height:var(--lh-2)}
+  .home-title{font-size:clamp(52px,19cqw,110px);line-height:1.24} /* čárky nad Ý a Á v druhém řádku potřebují místo */
   .kde-title{font-size:clamp(44px,15cqw,90px)}
   .team-title{font-size:clamp(48px,17cqw,110px)}
   .p-title{font-size:clamp(64px,22cqw,150px)}

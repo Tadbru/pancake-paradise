@@ -723,11 +723,16 @@
       return h;
     }
 
+    // Pevná výška platí jen během animace tisku, pak je zase automatická.
+    // Jinak by se účtenka ořízla, když se písmo načte později nebo se změní šířka (otočení mobilu).
+    clip.addEventListener('transitionend', function (e) {
+      if (e.target === clip && e.propertyName === 'height') clip.style.height = '';
+    });
     function printReceipt(changed) {
       var h0 = clip.offsetHeight;
       receipt.innerHTML = receiptHTML(changed);
       var h1 = receipt.offsetHeight;
-      if (!h0 || reduce) { clip.style.height = h1 + 'px'; return; }
+      if (!h0 || reduce || h0 === h1) { clip.style.height = ''; return; }
       clip.style.height = h0 + 'px';
       void clip.offsetHeight;
       clip.style.height = h1 + 'px';
